@@ -227,7 +227,22 @@ os mesmos cenários gera resultados com a mesma distribuição, não valores id�
 isso a bateria usa 5 repetições por célula e as análises reportam medianas, dispersão e
 coeficiente de variação.
 
-## 8. Estrutura do repositório
+## 8. Dados
+
+Os dados brutos das execuções (CSVs de métricas, RTT e resumos por cenário) não são
+versionados aqui (ver `.gitignore`); ficam disponíveis como anexos da **Release
+`v1.0-tcc`** deste repositório, um arquivo por bateria:
+
+- `dados_bateria_principal.zip`: bateria principal multi-endpoint (`edos_multi_endpoint_iso2/`), normal mais ataque, 780 s, RPS {160, 240, 320} x intensidade {0 a 25}% x 5 repetições.
+- `dados_capacidade.zip`: baterias de capacidade (só tráfego normal), varredura log2 multi-endpoint (`multi_normal_log2/`) e os baselines de único endpoint (`normal_baseline/`).
+- `dados_calibracao.zip`: dados da calibração dos detectores estatísticos (`deteccao_pos_lb/`), incluindo as janelas usadas por `calibracao_parametros_detectores.py`.
+
+As tabelas canônicas já versionadas no repositório (`tcc_v2/perrun_v2.csv`,
+`tcc_v2/fase1/perrun_custo.csv`, `auditoria/_perrun.csv`) resumem essas execuções e
+dispensam os zips para a análise de custo. Para reproduzir do zero, rode as baterias da
+Seção 7 (elas geram `experiment_results/`); os zips servem para reanalisar sem recoletar.
+
+## 9. Estrutura do repositório
 
 ```
 EDOS_SIM2/
@@ -248,7 +263,7 @@ EDOS_SIM2/
   run_scaling_affected_rerun.py     runner base (chama o orquestrador, move as saídas)
   EntCusumZV3.py                    detectores offline (divergência JS, Z robusto, CUSUM)
   edison.py                         detector EDiSON (fusão infraestrutura mais RTT)
-  experiment_results/               saídas das baterias por cenário
+  experiment_results/               saídas das baterias (geradas; não versionadas, ver Release v1.0-tcc)
   tcc_v2/                           análise final do TCC
     build_core.py, build_custo.py, build_stats.py, build_tabelas.py, build_figuras*.py
     fase0/                          caracterização (relatórios Fase 0, calc_fase0.py, CSVs)
@@ -257,7 +272,7 @@ EDOS_SIM2/
   auditoria/                        _perrun.csv (números canônicos) e auditoria de figuras
 ```
 
-## 9. Citação
+## 10. Citação
 
 > Mizuno, G. K. A. [TÍTULO]. Trabalho de Conclusão de Curso, Universidade de Brasília,
 > 2026.
