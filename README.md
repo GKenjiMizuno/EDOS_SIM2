@@ -236,6 +236,7 @@ versionados aqui (ver `.gitignore`); ficam disponíveis como anexos da **Release
 - `dados_bateria_principal.zip`: bateria principal multi-endpoint (`edos_multi_endpoint_iso2/`), normal mais ataque, 780 s, RPS {160, 240, 320} x intensidade {0 a 25}% x 5 repetições.
 - `dados_capacidade.zip`: baterias de capacidade (só tráfego normal), varredura log2 multi-endpoint (`multi_normal_log2/`) e os baselines de único endpoint (`normal_baseline/`).
 - `dados_calibracao.zip`: dados da calibração dos detectores estatísticos (`deteccao_pos_lb/`), incluindo as janelas usadas por `calibracao_parametros_detectores.py`.
+- `dados_apendice.zip`: baterias de apoio das figuras de capacidade/CPU e da calibração: `clients_rps_grid/` (CPU x RPS por clientes), `normal_isolado_pos_lb/` (capacidade de único endpoint), `desempate_combinado_isolado/` (ataque isolado e combinado) e as famílias brutas que geraram as janelas da calibração (`wedos_grid/`, `combined_sweep/`, `atacantes_intensidade_grid/`).
 
 As tabelas canônicas já versionadas no repositório (`tcc_v2/perrun_v2.csv`,
 `tcc_v2/fase1/perrun_custo.csv`, `auditoria/_perrun.csv`) resumem essas execuções e
