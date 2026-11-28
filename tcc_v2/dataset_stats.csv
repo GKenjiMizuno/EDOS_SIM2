@@ -1,0 +1,5 @@
+bateria,execucoes,linhas_metrics,linhas_rtt,traffic_capture_vazios,mb
+multi_endpoint,120,18720.0,22532160.0,120/120,1139.6
+calibracao_pos_lb,1518,,,"100% (getcap vazio, §117)",18.8
+capacidade_single,8,,,,
+capacidade_multi,8,,,,

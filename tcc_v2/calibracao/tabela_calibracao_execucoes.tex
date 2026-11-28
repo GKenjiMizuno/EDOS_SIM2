@@ -1,0 +1,22 @@
+% Tabela de calibracao POR EXECUCAO (reproducao da Tab. 4.1).
+% Gerado por tcc_v2/calibracao/build_calibracao.py. NAO editar a mao.
+\begin{table}[htbp]\centering\small
+\caption{Calibra\c{c}\~ao dos m\'etodos do detector estat\'istico --- por execu\c{c}\~ao (metade de avalia\c{c}\~ao, reps pares). FP sobre $N_{\mathrm{NEG}}$ execu\c{c}\~oes sem ataque; Detec\c{c}\~ao sobre $N_{\mathrm{POS}}$ com ataque; Com escalonamento sobre $N_{\mathrm{POS\_D}}$ (ataque que provocou \textit{scale-up}).}
+\begin{tabular}{lrrr}
+\hline
+M\'etodo & FP (\%) & Detec\c{c}\~ao (\%) & Com escal. (\%) \\
+ & $N{=}141$ & $N{=}327$ & $N{=}107$ \\
+\hline
+Entropia ($\Delta$H > 0,2) & 8,5 & 40,4 & 75,7 \\
+Z-score cl\'assico ($z$ > 30) & 13,5 & 45,6 & 62,6 \\
+Z-score robusto ($z$ > 15 em 1,9\%) & 0,7 & 99,4 & 100,0 \\
+Jensen-Shannon (> 0,078) & 2,1 & 71,0 & 100,0 \\
+CUSUM (5$\sigma$) & 74,5 & 100,0 & 100,0 \\
+CUSUM (1000$\sigma$) & 5,0 & 95,7 & 100,0 \\
+Filtro de magnitude (1,5$\times$) & 5,7 & 95,7 & 100,0 \\
+Filtro de magnitude (1,8$\times$) & 4,3 & 91,1 & 100,0 \\
+Filtro de magnitude (3,5$\times$) & 2,1 & 75,2 & 100,0 \\
+Regra final (1,8$\times$ E (Z rob. OU CUSUM)) & 4,3 & 91,1 & 100,0 \\
+\hline
+\end{tabular}
+\end{table}

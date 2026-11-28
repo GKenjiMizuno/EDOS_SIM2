@@ -1,0 +1,32 @@
+{
+  "sotelo_4ep": {
+    "descricao": "Modelo Sotelo Monge 2017 — 4 endpoints; ataque no maior (W-EDoS furtivo).",
+    "endpoints": [
+      {
+        "work": 1000,
+        "pct": 40
+      },
+      {
+        "work": 5000,
+        "pct": 30
+      },
+      {
+        "work": 10000,
+        "pct": 20
+      },
+      {
+        "work": 50000,
+        "pct": 10
+      }
+    ],
+    "ataque_endpoint": 50000,
+    "execucao": {
+      "normal_clients": 4,
+      "normal_rps": 80,
+      "duration": 780,
+      "attack_start": 300,
+      "pulse_duration": 300,
+      "attackers": 4
+    }
+  }
+}

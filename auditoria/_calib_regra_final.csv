@@ -1,0 +1,11 @@
+metodo,FPR_pct,FPR_k,FPR_n,TPR_todos_pct,TPR_todos_n,TPR_dano_pct,TPR_dano_n
+"Entropia DeltaH classico (>0,2)",8.51,12,141,40.37,327,75.7,107
+"Jensen-Shannon (>0,078)",2.13,3,141,70.95,327,100.0,107
+"Z classico (>3,5 vs janela ant.)",100.0,141,141,100.0,327,100.0,107
+"Z robusto (k=15, f=1,9%)",0.71,1,141,99.39,327,100.0,107
+CUSUM 5sigma (padrao antigo),74.47,105,141,100.0,327,100.0,107
+CUSUM 1000sigma,4.96,7,141,95.72,327,100.0,107
+"Filtro magnitude >1,5x",5.67,8,141,95.72,327,100.0,107
+"Filtro magnitude >1,8x",4.26,6,141,91.13,327,100.0,107
+"Filtro magnitude >3,5x",2.13,3,141,75.23,327,100.0,107
+"REGRA FINAL: 1,8x E (Zrob OU CUSUM1000)",4.26,6,141,91.13,327,100.0,107

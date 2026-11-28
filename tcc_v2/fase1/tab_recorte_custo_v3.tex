@@ -1,0 +1,23 @@
+\begin{table}[H]
+	\centering
+	\caption{Taxa de detecção por grupo de custo.}
+	\label{tab:recorte_custo}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{lccccc}
+		\hline
+		& & \multicolumn{4}{c}{\textbf{Janelas de ataque com alarme (\%)}} \\
+		\cline{3-6}
+		\textbf{Execuções} & \textbf{Qtd.} & \textbf{\textit{Z-score} robusto} & \textbf{Regra final} & \textbf{Infraestrutura} & \textbf{EDiSON} \\
+		\hline
+		Com custo de alocação & 39 & 7 (3--81) & 3 (0--22) & 100 (97--100) & 3 (0--7) \\
+		Só com custo de consumo & 37 & 14 (0--97) & 3 (0--28) & 69 (0--100) & 0 (0--7) \\
+		Sem custo & 14 & 0 (0--0) & 0 (0--0) & 0 (0--3) & 0 (0--0) \\
+		\hline
+		Todas com ataque & 90 & 3 (0--79) & 3 (0--16) & 95 (1--100) & 2 (0--7) \\
+		\hline
+	\end{tabular}
+
+	\vspace{2pt}
+	{\footnotesize Valores: mediana (primeiro quartil--terceiro quartil) entre as execuções de cada grupo.}
+\end{table}

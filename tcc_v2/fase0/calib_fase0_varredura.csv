@@ -1,0 +1,15 @@
+metodo,tipo,fator,final,fp,det,det_dano,N_fp,N_det,N_dano,atende
+filtro,janela,1.3,False,0.87,92.5,100.0,1833,4251,1391,SIM
+filtro,janela,1.5,False,0.76,88.69,100.0,1833,4251,1391,SIM
+filtro,janela,1.8,False,0.65,82.66,100.0,1833,4251,1391,SIM
+filtro,janela,3.5,False,0.27,65.96,97.63,1833,4251,1391,SIM
+regra_final,janela,1.3,True,0.76,92.5,100.0,1833,4251,1391,SIM
+regra_final,janela,1.5,True,0.76,88.69,100.0,1833,4251,1391,SIM
+regra_final,janela,1.8,True,0.65,82.66,100.0,1833,4251,1391,SIM
+filtro,execucao,1.3,False,6.38,97.86,100.0,141,327,107,NAO
+filtro,execucao,1.5,False,5.67,95.72,100.0,141,327,107,NAO
+filtro,execucao,1.8,False,4.26,91.13,100.0,141,327,107,SIM
+filtro,execucao,3.5,False,2.13,75.23,100.0,141,327,107,SIM
+regra_final,execucao,1.3,True,5.67,97.86,100.0,141,327,107,NAO
+regra_final,execucao,1.5,True,5.67,95.72,100.0,141,327,107,NAO
+regra_final,execucao,1.8,True,4.26,91.13,100.0,141,327,107,SIM

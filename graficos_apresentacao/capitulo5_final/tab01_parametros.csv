@@ -1,0 +1,18 @@
+Parâmetro,Valor,Fonte
+Menu de endpoints (carga:%),1.000:40%  5.000:30%  10.000:20%  50.000:10%,CÓDIGO/CLI
+Endpoint do ataque (work),50.000 (o de maior custo),CÓDIGO/CLI
+RPS agregados apresentados,160 e 240,DECISÃO
+Intensidades do ataque,"1, 5, 10, 15, 20, 25%",CLI
+Nº de clientes normais,4,MEDIDO (summary)
+RPS por cliente (160 / 240 rps),40 / 60,MEDIDO (summary)
+Nº de atacantes,4,MEDIDO (summary)
+RPS por atacante,(RPS agregado × intensidade) / 4,MEDIDO (summary)
+Duração da simulação,780 s,CLI
+Início / duração do ataque,300 s / 300 s (janela única),CLI
+Repetições por cenário,5,CÓDIGO (baterias)
+Limiar de scale-up / scale-down,60% / 25%,CÓDIGO
+Cooldown do autoscaler,20 s,CÓDIGO
+Mín / máx de instâncias,1 / 4,CÓDIGO
+Critério de execução válida,"n_scaleup_baseline == 0 em [0,300) s",DECISÃO
+Execuções válidas de ataque (válidas/total),160: 30/30 · 240: 18/30 · 320: 1/30 (excluído),MEDIDO
+Execuções válidas de baseline (válidas/total),120: 5/5 · 160: 5/5 · 200: 5/5 · 240: 4/5 · 280: 5/5 · 320: 1/5,MEDIDO

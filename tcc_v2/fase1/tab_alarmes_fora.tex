@@ -1,0 +1,28 @@
+\begin{table}[H]
+	\centering
+	\caption{Alarmes fora do período de ataque.}
+	\label{tab:alarmes_fora}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{rcccccc}
+		\hline
+		\textbf{Carga} & \textbf{Z rob.} & \textbf{Filtro 1,8$\times$} & \textbf{Final} & \textbf{Infra.} & \textbf{EDiSON} & \textbf{Inst.} \\
+		\hline
+		\multicolumn{7}{l}{\textit{(i) Sem ataque, janelas em [300, 600) s}} \\
+		120 & 0 (0) & 0 (0) & 0 (0) & 0 (0) & 0 (0) & -- \\
+		160 & 0 (0) & 0 (0) & 0 (0) & 0 (0) & 0 (0) & -- \\
+		200 & 0 (0) & 0 (0) & 0 (0) & 0 (0) & 0 (0) & -- \\
+		240 & 0 (0) & 0 (14) & 0 (0) & 0 (7) & 0 (10) & -- \\
+		280 & 0 (0) & 0 (10) & 0 (0) & 0 (7) & 0 (17) & -- \\
+		320 & 0 (3) & 7 (7) & 0 (3) & 0 (7) & 0 (0) & -- \\
+		\hline
+		\multicolumn{7}{l}{\textit{(ii) Pós-ataque, janelas em [600, 780) s}} \\
+		160 & 0 (18) & 0 (18) & 0 (18) & 0 (6) & 0 (12) & 1,00 \\
+		240 & 0 (65) & 0 (12) & 0 (12) & 0 (100) & 0 (41) & 1,29 \\
+		320 & 0 (53) & 0 (18) & 0 (18) & 0 (24) & 0 (18) & 1,90 \\
+		\hline
+	\end{tabular}
+
+	\vspace{2pt}
+	{\footnotesize Valores: mediana (máximo) da \% de janelas com alarme por carga. Inst.: número médio de instâncias em [600, 780) s.}
+\end{table}

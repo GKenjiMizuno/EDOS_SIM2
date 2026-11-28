@@ -1,0 +1,21 @@
+item,no_texto,calculado,fonte,veredito
+cap_multi,~800 RPS,teto estavel multi ~640 (real~planejado & cpu<60),capacidade_multi_mix.csv,ver
+cap_single,~850 RPS,teto estavel single ~640,capacidade_single_wu10.csv,ver
+320_escalou_ref,33 de 35,def inst>1: 33/35 | def SCALE_UP: 33/35,"perrun_v2 (320, todas pct incl.0)",OK
+regra160_10,7%,6.9% (IQR 7-14),perrun_v2 comb_pct_rc,ver
+regra160_15,69% (3-69),69.0% (IQR 3-69),perrun_v2 comb_pct_rc,ver
+regra160_20,100%,100.0% (IQR 97-100),perrun_v2 comb_pct_rc,ver
+regra160_25,59% (24-79),58.6% (IQR 24-79),perrun_v2 comb_pct_rc,ver
+regra_240_320_max,no max 7% (mediana),max mediana 240=6.9% 320=6.9%,perrun_v2,OK
+z320,79% a 97% (15-25%),"medianas 15/20/25% = [96.6, 79.3, 96.6]",perrun_v2 z_pct_rc,OK
+infra160_5,21%,20.7%,perrun_v2 infra_pct_rc,ver
+infra160_10,100%,100.0%,perrun_v2 infra_pct_rc,ver
+infra240_5,3%,3.4%,perrun_v2 infra_pct_rc,ver
+infra240_10,90%,89.7%,perrun_v2 infra_pct_rc,ver
+infra240_15,100%,100.0%,perrun_v2 infra_pct_rc,ver
+infra320_10,3%,3.4%,perrun_v2 infra_pct_rc,ver
+infra320_15,100%,100.0%,perrun_v2 infra_pct_rc,ver
+fp320,"Z 4,2% / regra 4,2% / filtro 12,5%","[300,780): Z=0.0 regra=0.0 filtro=6.2",recomputo _perrun-window,ver
+fp_infra_240_320,"infra 4,2% em 240 e 320","infra240=0.0 infra320=0.0 (janela [300,780))",recomputo,ver
+calib_z,"Z robusto 0,7% FP / 99,4% det","0,71% / 99,39% (T20b/§138, reconferido)",CALIBRACAO_DETECTORES.md,OK
+calib_regra,"regra final 4,3% / 91,1%","4,26% / 91,13% (avaliacao reps pares)",calibracao_regra_final.py,OK

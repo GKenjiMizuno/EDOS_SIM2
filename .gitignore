@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+
+# Ambiente virtual da etapa de ML
+.venv_ml/
+
+# Artigos de referencia (PDFs, nao versionar)
+Artigos colocados/
+
+# Ambientes virtuais
+.venv/
+
+# Saidas geradas pela simulacao (nao versionar)
+experiment_results/
+simulation_metrics.csv
+rtt_log.csv
+traffic_capture.csv
+cost_summary.csv
+attack_summary_log.csv
+normal_traffic_summary_log.csv
+*.log
+*.pcap

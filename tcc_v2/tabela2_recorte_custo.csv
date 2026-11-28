@@ -1,0 +1,4 @@
+grupo,n_exec,regra_final_med,regra_final_q1,regra_final_q3,infra_med,infra_q1,infra_q3
+(a) todos com ataque,90,3.4,0.0,16.4,94.8,0.9,100.0
+(b) com aumento de custo (>0),57,3.4,0.0,17.2,100.0,13.8,100.0
+(c) sem aumento de custo,33,0.0,0.0,13.8,58.6,0.0,100.0

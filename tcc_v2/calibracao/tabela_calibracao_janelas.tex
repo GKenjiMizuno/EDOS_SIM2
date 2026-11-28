@@ -1,0 +1,22 @@
+% Tabela de calibracao POR JANELA (criterio de avaliacao do TCC).
+% Gerado por tcc_v2/calibracao/build_calibracao.py. NAO editar a mao.
+\begin{table}[htbp]\centering\small
+\caption{Calibra\c{c}\~ao dos m\'etodos --- por janela de 20\,s (passo 10\,s), metade de avalia\c{c}\~ao. FP = \%% de janelas com alarme nas execu\c{c}\~oes sem ataque; Detec\c{c}\~ao = \%% de janelas de ataque ($t_0\in[20,140]$\,s) com alarme.}
+\begin{tabular}{lrrr}
+\hline
+M\'etodo & FP jan. (\%) & Detec\c{c}\~ao jan. (\%) & Com escal. jan. (\%) \\
+ & $N{=}1833$ & $N{=}4251$ & $N{=}1391$ \\
+\hline
+Entropia ($\Delta$H > 0,2) & 0,8 & 5,7 & 12,7 \\
+Z-score cl\'assico ($z$ > 30) & 1,2 & 9,1 & 11,2 \\
+Z-score robusto ($z$ > 15 em 1,9\%) & 0,1 & 97,7 & 100,0 \\
+Jensen-Shannon (> 0,078) & 0,4 & 66,1 & 100,0 \\
+CUSUM (5$\sigma$) & 17,0 & 97,8 & 100,0 \\
+CUSUM (1000$\sigma$) & 3,1 & 94,0 & 100,0 \\
+Filtro de magnitude (1,5$\times$) & 0,8 & 88,7 & 100,0 \\
+Filtro de magnitude (1,8$\times$) & 0,7 & 82,7 & 100,0 \\
+Filtro de magnitude (3,5$\times$) & 0,3 & 66,0 & 97,6 \\
+Regra final (1,8$\times$ E (Z rob. OU CUSUM)) & 0,7 & 82,7 & 100,0 \\
+\hline
+\end{tabular}
+\end{table}
