@@ -59,6 +59,7 @@ j["f_zrob"] = j.fz_15 > ZFRAC            # Z robusto k=15, fracao>1,9%
 j["f_js"] = j.js_10 > 0.078
 j["f_cusum5"] = j.cusum_sd > 5.0
 j["f_cusum1000"] = j.cusum_sd > H1000
+j["f_r13"] = j.ratio > 1.3
 j["f_r15"] = j.ratio > 1.5
 j["f_r18"] = j.ratio > RATIO
 j["f_r35"] = j.ratio > 3.5
@@ -71,6 +72,7 @@ METODOS = [
     ("Jensen-Shannon (> 0,078)", "f_js"),
     ("CUSUM (5$\\sigma$)", "f_cusum5"),
     ("CUSUM (1000$\\sigma$)", "f_cusum1000"),
+    ("Filtro de magnitude (1,3$\\times$)", "f_r13"),
     ("Filtro de magnitude (1,5$\\times$)", "f_r15"),
     ("Filtro de magnitude (1,8$\\times$)", "f_r18"),
     ("Filtro de magnitude (3,5$\\times$)", "f_r35"),
@@ -81,6 +83,7 @@ MONO = {
     "f_ent": (8.5, 40.4, 75.7), "f_zclass": (13.5, 45.6, 62.6),
     "f_zrob": (0.7, 99.4, 100.0), "f_js": (2.1, 71.0, 100.0),
     "f_cusum5": (74.5, 100.0, 100.0), "f_cusum1000": (5.0, 95.7, 100.0),
+    "f_r13": (np.nan, np.nan, np.nan),
     "f_r15": (5.7, 95.7, 100.0), "f_r18": (4.3, 91.1, 100.0),
     "f_r35": (2.1, 75.2, 100.0), "f_regra": (4.3, 91.1, 100.0),
 }

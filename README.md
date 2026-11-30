@@ -113,7 +113,7 @@ Observações sobre a semântica (conferida em `run_multi_endpoint_definitivo.py
 | `--attack-duration` | 0 desliga o ataque (baseline); qualquer valor > 0 liga | 0 nos baselines |
 | `--duration` | duração total da execução (s) | 780 |
 | `--footprint-vcpu` | vCPU declarados por instância (modelo de alocação) | 2 (`FOOTPRINT_VCPU`) |
-| `--footprint-mem-mib` | memória declarada por instância, MiB | 32 (`FOOTPRINT_MEM_MIB`) |
+| `--footprint-mem-mib` | memória declarada por instância, MiB | 512 (`FOOTPRINT_MEM_MIB`) |
 | `--price-aloc-vcpu-hour` | preço por vCPU-hora alocado (opcional) | None (só unidades físicas) |
 | `--price-aloc-gib-hour` | preço por GiB-hora alocado (opcional) | None |
 | `--price-cons-core-hour` | preço por núcleo-hora consumido (opcional) | None |
@@ -134,7 +134,11 @@ sufixo por cenário, por exemplo `metrics_agg160_mix_atk10pct_awu50000_rep1.csv`
 - `rtt_log.csv`: uma linha por requisição, com `timestamp` (instante de conclusão),
   `rtt` (tempo de ida e volta, em ms), `label` (normal/attack) e `work` (unidades de
   trabalho da requisição). Datasets históricos podem trazer só `timestamp,rtt`; a
-  bateria definitiva traz as quatro colunas.
+  bateria definitiva traz as quatro colunas. Nas execuções da monografia o campo
+  `timestamp` foi gravado com `time.time()` (relógio de parede, sujeito a saltos no WSL)
+  e é corrigido na análise por `relogio.py` (`corrigir_relogio`, a partir do instante de
+  envio); as versões novas do simulador gravam `time.monotonic()`, na mesma base do
+  `simulation_metrics.csv`.
 - `attack_summary_log.csv`: contadores de requisições e erros por worker de ataque
   (gravado só quando há ataque).
 - `normal_traffic_summary_log.csv`: contadores de requisições e erros por worker de
@@ -211,6 +215,16 @@ python3 run_multi_endpoint_definitivo.py             # executa (reaproveita runs
   canônicos de `auditoria/_perrun.csv` e gera `tcc_v2/perrun_v2.csv`),
   `tcc_v2/build_custo.py` (modelo de custo, Fase 1), `tcc_v2/build_stats.py`,
   `tcc_v2/build_tabelas.py` e `tcc_v2/build_figuras*.py`.
+- Ordem do pipeline para regenerar as tabelas e figuras da monografia (todo o tempo do
+  RTT passa por `relogio.py`): `auditoria/audit_core.py` (gera `auditoria/_perrun.csv`)
+  -> `tcc_v2/build_core.py` (`tcc_v2/perrun_v2.csv`) -> `tcc_v2/build_custo.py` (tabelas de
+  custo e detecção) -> `tcc_v2/build_sintese.py` (`tab_sintese.tex` com as colunas de
+  detecção e RTT recalculadas) -> `tcc_v2/build_figuras_v2.py` e `tcc_v2/build_figura_e.py`
+  (figuras, incluindo `fig_e_deteccao`) -> `tcc_v2/build_validacao.py` (validação do
+  tráfego de Poisson e Lei de Little) -> `auditoria/paineis_casos.py` (estudos de caso).
+  Calibração (Tab. 5.2): `deteccao_pos_lb_extract.py` e `calibracao_z_entropia.py`
+  extraem as janelas (com `relogio.corrigir_relogio`) e `tcc_v2/calibracao/build_calibracao.py`
+  monta a tabela.
 - Onde estão os dados e resultados prontos: `experiment_results/` (saídas brutas das
   baterias), `tcc_v2/fase0/` (caracterização: relatórios Fase 0 A/B/C, `calc_fase0.py` e
   CSVs) e `tcc_v2/fase1/` (modelo de custo: relatórios E1/E2/E3, tabelas `*_v3.tex`,
@@ -230,18 +244,17 @@ coeficiente de variação.
 ## 8. Dados
 
 Os dados brutos das execuções (CSVs de métricas, RTT e resumos por cenário) não são
-versionados aqui (ver `.gitignore`); ficam disponíveis como anexos da **Release
-`v1.0-tcc`** deste repositório, um arquivo por bateria:
+versionados aqui; ficam disponíveis como anexos da **Release `v1.1-tcc`** deste
+repositório, um arquivo por bateria:
 
 - `dados_bateria_principal.zip`: bateria principal multi-endpoint (`edos_multi_endpoint_iso2/`), normal mais ataque, 780 s, RPS {160, 240, 320} x intensidade {0 a 25}% x 5 repetições.
 - `dados_capacidade.zip`: baterias de capacidade (só tráfego normal), varredura log2 multi-endpoint (`multi_normal_log2/`) e os baselines de único endpoint (`normal_baseline/`).
-- `dados_calibracao.zip`: dados da calibração dos detectores estatísticos (`deteccao_pos_lb/`), incluindo as janelas usadas por `calibracao_parametros_detectores.py`.
-- `dados_apendice.zip`: baterias de apoio das figuras de capacidade/CPU e da calibração: `clients_rps_grid/` (CPU x RPS por clientes), `normal_isolado_pos_lb/` (capacidade de único endpoint), `desempate_combinado_isolado/` (ataque isolado e combinado) e as famílias brutas que geraram as janelas da calibração (`wedos_grid/`, `combined_sweep/`, `atacantes_intensidade_grid/`).
+- `dados_calibracao.zip`: dados da calibração dos detectores estatísticos (`deteccao_pos_lb/`). Na `v1.1-tcc` este arquivo traz as janelas da calibração já extraídas com o tempo corrigido (`relogio.corrigir_relogio`); os demais zips são os mesmos da `v1.0-tcc`.
+- `dados_apendice.zip`: baterias de apoio das figuras de capacidade/CPU e da calibração (`clients_rps_grid/`, `normal_isolado_pos_lb/`, `desempate_combinado_isolado/` e as famílias brutas `wedos_grid/`, `combined_sweep/`, `atacantes_intensidade_grid/`).
 
-As tabelas canônicas já versionadas no repositório (`tcc_v2/perrun_v2.csv`,
-`tcc_v2/fase1/perrun_custo.csv`, `auditoria/_perrun.csv`) resumem essas execuções e
-dispensam os zips para a análise de custo. Para reproduzir do zero, rode as baterias da
-Seção 7 (elas geram `experiment_results/`); os zips servem para reanalisar sem recoletar.
+As tabelas canônicas já versionadas (`tcc_v2/perrun_v2.csv`, `tcc_v2/fase1/perrun_custo.csv`,
+`auditoria/_perrun.csv`) resumem essas execuções. Para reproduzir do zero, rode o pipeline
+da Seção 7 (gera `experiment_results/`); os zips servem para reanalisar sem recoletar.
 
 ## 9. Estrutura do repositório
 
@@ -264,7 +277,7 @@ EDOS_SIM2/
   run_scaling_affected_rerun.py     runner base (chama o orquestrador, move as saídas)
   EntCusumZV3.py                    detectores offline (divergência JS, Z robusto, CUSUM)
   edison.py                         detector EDiSON (fusão infraestrutura mais RTT)
-  experiment_results/               saídas das baterias (geradas; não versionadas, ver Release v1.0-tcc)
+  experiment_results/               saídas das baterias por cenário
   tcc_v2/                           análise final do TCC
     build_core.py, build_custo.py, build_stats.py, build_tabelas.py, build_figuras*.py
     fase0/                          caracterização (relatórios Fase 0, calc_fase0.py, CSVs)
@@ -275,7 +288,13 @@ EDOS_SIM2/
 
 ## 10. Citação
 
-> Mizuno, G. K. A. [TÍTULO]. Trabalho de Conclusão de Curso, Universidade de Brasília,
-> 2026.
+> Mizuno, G. K. A. Um Ambiente de Simulação para Ataques de Negação de Sustentabilidade
+> Econômica em Nuvens com Escalonamento Automático. Trabalho de Conclusão de Curso,
+> Universidade de Brasília, 2026.
 
-Versão do código usada na monografia: tag `v1.0-tcc`.
+Versão do código usada na monografia: tag `v1.1-tcc`.
+
+## 11. Licença
+
+O código deste repositório está sob a licença MIT (ver `LICENSE`). Os dados estão sob a
+licença CC BY 4.0.

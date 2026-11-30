@@ -38,7 +38,7 @@ def _send_one(session, target_url, counters, counters_lock, work):
         with rtt_lock:
             rtt_measurements.append(rtt)
             rtt_measurements_total.append({
-                "timestamp": time.time(),
+                "timestamp": time.monotonic(),  # monotonico: mesma base do metrics, sem saltos do relogio de parede no WSL (ver relogio.py)
                 "rtt": rtt,
                 "label": "attack",
                 "work": work

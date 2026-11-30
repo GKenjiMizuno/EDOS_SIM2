@@ -23,6 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import relogio
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
@@ -59,10 +60,7 @@ def carrega(suf):
     if not (os.path.exists(mp) and os.path.exists(rp)):
         return None
     m = pd.read_csv(mp)
-    r = pd.read_csv(rp).sort_values("timestamp")
-    tt = (r.timestamp - r.timestamp.min()).values
-    lac = np.diff(tt, prepend=tt[0])
-    r = r.assign(t=tt - np.cumsum(np.where(lac > 2, lac, 0)))
+    r = relogio.corrigir_relogio(pd.read_csv(rp))
     return m, r
 
 

@@ -132,72 +132,12 @@ print(f"conferência vs fase0: max|dif| inst_s={dif_inst:.2e} core_h*3600={dif_c
 print("\ngrupos (ruído por carga):", ATK.grupo.value_counts().to_dict())
 
 
-# ============================================================ 2) tab_sintese_v3.tex
-# ΔC_CPU (mediana, inteiro) por (carga, intensidade)
-dccpu = {}
-for rps in RPS_ATK:
-    for pct in INTENS:
-        v = ATK[(ATK.rps == rps) & (ATK.pct == pct)].dC_cpu
-        dccpu[(rps, pct)] = mi(v)[0]
-
-REF_SINT = ("/mnt/c/Users/bibie/OneDrive/Área de Trabalho/TCC_LATEX/"
-            "TCC___Gabriel_Mizuno___202006386/img/tabelas/tab_sintese.tex")
-with open(REF_SINT, encoding="utf-8") as f:
-    ref_lines = f.read().split("\n")
-
-out_lines, carga_atual = [], None
-for ln in ref_lines:
-    s = ln.strip()
-    if s.startswith("\\setlength{\\tabcolsep}"):
-        out_lines.append("\t\\setlength{\\tabcolsep}{3pt}")
-        continue
-    if s.startswith("\\begin{tabular}"):
-        out_lines.append("\t\\begin{tabular}{rrcccrcrrrr}")   # insere 1 'c' após a 4a coluna
-        continue
-    if "\\textbf{$\\Delta C$ (\\%)}" in ln:
-        ln = ln.replace("\\textbf{$\\Delta C$ (\\%)}",
-                        "\\textbf{$\\Delta C_{aloc}$ (\\%)} & \\textbf{$\\Delta C_{CPU}$ (\\%)}")
-        out_lines.append(ln)
-        continue
-    if " & " in ln and ln.rstrip().endswith("\\\\"):
-        indent = ln[:len(ln) - len(ln.lstrip())]
-        body = ln.strip()[:-2].strip()            # sem o \\
-        cells = [c.strip() for c in body.split("&")]
-        carga = cells[0] if cells[0] else carga_atual
-        carga_atual = carga
-        try:
-            pct = int(cells[1])
-        except ValueError:
-            pct = None
-        novo = "--" if (pct in (0, None)) else vg(dccpu.get((int(carga), pct)), 0)
-        cells = cells[:4] + [novo] + cells[4:]
-        out_lines.append(indent + " & ".join(cells) + " \\\\")
-        continue
-    out_lines.append(ln)
-with open(f"{OUT}/tab_sintese_v3.tex", "w", encoding="utf-8") as f:
-    f.write("\n".join(out_lines))
-
-# confere ΔC_aloc reconstruído vs o da tabela de referência (coluna 4)
-dcaloc_ref = {}
-carga_atual = None
-for ln in ref_lines:
-    s = ln.strip()
-    if " & " in ln and ln.rstrip().endswith("\\\\") and "textbf" not in ln:
-        cells = [c.strip() for c in ln.strip()[:-2].split("&")]
-        carga = cells[0] if cells[0] else carga_atual
-        carga_atual = carga
-        try:
-            pct = int(cells[1])
-        except ValueError:
-            continue
-        dcaloc_ref[(int(carga), pct)] = cells[3]
+# ============================================================ 2) tab_sintese
+# A tab_sintese (Tab. 6.2) agora e gerada por tcc_v2/build_sintese.py, de forma
+# autossuficiente (a partir de perrun_v2.csv e perrun_custo.csv, sem ler arquivos fora
+# do repositorio). A geracao antiga aqui, por injecao de coluna numa tabela de
+# referencia externa, foi removida.
 div_sint = []
-for rps in RPS_ATK:
-    for pct in INTENS:
-        meu = vg(mi(ATK[(ATK.rps == rps) & (ATK.pct == pct)].dC_aloc)[0], 0)
-        ref = dcaloc_ref.get((rps, pct))
-        if meu != ref:
-            div_sint.append((rps, pct, "meu", meu, "ref", ref))
 
 
 # ============================================================ helpers detecção por grupo

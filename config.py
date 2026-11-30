@@ -49,7 +49,7 @@ HTTP_ATTACK_NUM_ATTACKERS = 4 # Number of concurrent attacking threads/processes
 #              (estilo VM/contêiner provisionado: paga-se o reservado).
 #   CONSUMO  = cobra o recurso EFETIVAMENTE usado (estilo serverless/pay-per-use).
 FOOTPRINT_VCPU = 2          # vCPU declarados por instância (hipótese: pool de 2 processos)
-FOOTPRINT_MEM_MIB = 32      # memória declarada por instância, MiB (hipótese: ~2x o pico observado de 17,5 MiB)
+FOOTPRINT_MEM_MIB = 512     # memória declarada por instância (hipótese); não afeta ΔC, que se cancela na razão
 # Preços (None = não cobrar em dinheiro; reportar só unidades físicas):
 PRICE_ALOC_VCPU_HOUR = None # preço por vCPU·h ALOCADO (reservado)
 PRICE_ALOC_GIB_HOUR = None  # preço por GiB·h ALOCADO (reservado)
@@ -63,7 +63,6 @@ RTT_LOG_FILE = "rtt_log.csv"
 COST_SUMMARY_LOG_FILE = "cost_summary.csv"   # resumo dos dois modelos de custo (1 linha)
 
 # ... outras configurações ...
-HTTP_REQUEST_TIMEOUT_SECONDS = 10.0 # Timeout para cada requisição HTTP individual (em segundos)
 APP_CONTAINER_PORT = 80
 
 #Normal traffic metrics
